@@ -1,0 +1,47 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Core indentation and width.
+UseTab: Never
+IndentWidth: 2
+ContinuationIndentWidth: 2
+TabWidth: 2
+ColumnLimit: 120
+
+# Keep opening braces on the same line as functions and control statements.
+BreakBeforeBraces: Attach
+
+# Prefer preserving compact one-line control statements when they fit.
+# This allows:
+#   if (a) return;
+#   if (a) return; else return;
+# and keeps short else-if/else chains compact when clang-format considers them short enough.
+# AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortIfStatementsOnASingleLine: WithoutElse
+
+# Allow compact one-line loop statements like:
+#   while (x) continue;
+#   for (;;) break;
+AllowShortLoopsOnASingleLine: true
+
+# Allow compact one-line braced blocks like:
+#   if (x) { y(); }
+#   while (x) { y(); }
+AllowShortBlocksOnASingleLine: Always
+
+# Retain comment text as-is instead of reflowing/wrapping it.
+ReflowComments: false
+
+# Keep include order unchanged unless we explicitly decide otherwise.
+SortIncludes: Never
+
+# Airy-formatting in if-parens, ... if ( x > 0 ) {
+# Also: SpaceBeforeParens: ...
+#SpacesInParens: Custom
+#SpacesInParensOptions:
+#  InConditionalStatements: true
+# Below options: ControlStatements, Always, Never, Custom
+#SpaceBeforeParens: Custom
+#SpaceBeforeParensOptions:
+#  AfterControlStatements: true
