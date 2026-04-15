@@ -1,3 +1,9 @@
+/** @file
+* ## Running the app
+* ```
+* export QCGI_CONFIG_FILE=./conn.testusers.json && ./httpserver
+* ```
+*/
 #include "crudhdlrs.h"
 
 #include <QCoreApplication>
