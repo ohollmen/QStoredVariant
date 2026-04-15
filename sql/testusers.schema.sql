@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS users (
+    uid INTEGER PRIMARY KEY AUTOINCREMENT,
+    fullname TEXT NOT NULL,
+    address TEXT,
+    byear INTEGER
+);
