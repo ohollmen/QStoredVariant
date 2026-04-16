@@ -1,7 +1,7 @@
 {
    "connid": "testusers_sqlite",
    "dbtype": "sqlite",
-   "dbname": "./sql/testusers.sqlite3",
+   "dbname": "/tmp/testusers.sqlite3",
    "userid": "",
    "passwd": "",
    "tables": [
