@@ -12,7 +12,7 @@
 */
 #include "crudhdlrs.h"
 
-#include "qstoredhash.h"
+#include "qstoredvariant.h"
 
 #include <QFile>
 #include <QHttpServerRequest>
