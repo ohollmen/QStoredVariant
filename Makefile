@@ -45,6 +45,10 @@ QTINC=-I$(QTBASE6) -I$(QTBASE6)/Qt -I$(QTBASE6)/QtCore -I$(QTBASE6)/QtSql/ -I$(Q
 CFLAGS=-fPIC
 # find /usr/lib -name '*libQt6*'
 QTLIBS=-lQt6Core -lQt6Sql  -lQt6Core -lQt6Network -lQt6HttpServer
+# For SQLite3 on NFS (with ver. > 3.7.0+) .. as first arg
+SQ3OPTS="file:sql/testusers.sqlite3?vfs=unix-dotfile"
+# SQ3_PATH=sql
+SQ3_PATH=/tmp
 all: shp qweb
 	# 
 	g++ $(QTINC) $(CFLAGS) -I. -c qcgi.cpp
@@ -75,13 +79,13 @@ clean:
 	rm -f *.o *.a qcgi httpserver
 	rm -rf ./build/*
 table:
-	cat sql/testusers.schema.sql | sqlite3 sql/testusers.sqlite3
+	cat sql/testusers.schema.sql | sqlite3 $(SQ3_PATH)/testusers.sqlite3
 	ls -al sql/
-	echo ".schema" | sqlite3 sql/testusers.sqlite3
-	echo "DELETE FROM users" | sqlite3 sql/testusers.sqlite3
-	echo "DELETE FROM sqlite_sequence WHERE name='users'" | sqlite3 sql/testusers.sqlite3
+	echo ".schema" | sqlite3 $(SQ3_PATH)/testusers.sqlite3
+	echo "DELETE FROM users" | sqlite3 $(SQ3_PATH)/testusers.sqlite3
+	echo "DELETE FROM sqlite_sequence WHERE name='users'" | sqlite3 $(SQ3_PATH)/testusers.sqlite3
 	# OR: UPDATE sqlite_sequence SET seq = 0 WHERE name = 'users'
-	cat sql/someusers.data.sql | sqlite3 sql/testusers.sqlite3
-	echo "SELECT * FROM users" | sqlite3 sql/testusers.sqlite3
+	cat sql/someusers.data.sql | sqlite3 $(SQ3_PATH)/testusers.sqlite3
+	echo "SELECT * FROM users" | sqlite3 $(SQ3_PATH)/testusers.sqlite3
 showtable:
-	echo "SELECT * FROM users" | sqlite3 sql/testusers.sqlite3
+	echo "SELECT * FROM users" | sqlite3 $(SQ3_PATH)/testusers.sqlite3
