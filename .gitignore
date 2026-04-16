@@ -1,10 +1,11 @@
 *.o
+*~
 conn.*.json
 build
 CMakeCache.txt
 cmake_install.cmake
 CMakeFiles/
 httpserver
-libqstoredhash.a
+libqstoredvariant.a
 *.sqlite3
 __pycache__
