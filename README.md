@@ -1,11 +1,18 @@
-# QCGI + StoredHash
+# QStoredVariant and CRUD HTTPServer
 
-- QCGI - A thin CGI module for parsing query paameters, etc.
-- qstoredvariant.cpp - ORM Persister (QStoredVariant) written utilizing QVariant and QSql
+QStoredVariant is a minimalistic ORM / CRUD Persister based on QT QSqlDatabase and QVariant.
+It enables easy database create,retrieve,update,delete (CRUD) persistence with simple JSON configuration.
+It ships with small (QT QHttpServer based) embedded CRUD/ REST webserver that bridges REST/HTTP to
+QStoredVariant functionality.
+
+<!-- - QCGI - A thin CGI module for parsing query parmeters, etc. -->
+- **qstoredvariant.cpp** - ORM Persister (QStoredVariant) written utilizing QVariant and QSql
+- **httpserver.cpp** - embedded CRUD HTTP server
 
 ## Dependencies / Prerequisites (QT4, QT5, QT6)
 
-Install following packages on you Debian/Ubuntu dev environment (or equivalens on your non-Debian based distro)
+Install following packages on your Debian/Ubuntu dev environment (or equivalents on your
+non-Debian based distro):
 
 ```
 # QT4
@@ -18,7 +25,11 @@ sudo apt install qtbase5-dev libqt5core5a libqt5sql5 libqt5sql5-mysql libqt5sql5
 sudo apt install qt6-base-dev   libqt6sql6-mysql libqt6sql6-sqlite
 sudo apt install libqt6httpserver6 qt6-httpserver-dev qt6-websockets-dev
 ```
-Ubuntu 24.04 Dependency bugs: packages libqt6httpserver6 and libqt6websockets6 fail to deliver / create the basename version .so w/o version suffixes (e.g. libQt6WebSockets.so) on the filesystem and these have to be created manually (e.g.):
+
+<!--
+Ubuntu 24.04 Dependency bugs: packages libqt6httpserver6 and libqt6websockets6 fails
+to deliver / create the basename version .so w/o version suffixes (e.g. libQt6WebSockets.so)
+on the filesystem and these have to be created manually (e.g.):
 ```
 pushd /usr/lib/x86_64-linux-gnu/
 ls -al libQt6Http* libQt6Web*
@@ -26,6 +37,7 @@ sudo ln -s libQt6HttpServer.so.6 libQt6HttpServer.so
 sudo ln -s libQt6WebSockets.so.6 libQt6WebSockets.so
 popd
 ```
+-->
 
 ## Development dependencies
 ```
@@ -36,7 +48,7 @@ sudo apt install clang-format
 sudo apt install sqlite3
 ```
 
-
+<!--
 # Codebase Design / Structure
 
 ## Files
@@ -46,11 +58,21 @@ sudo apt install sqlite3
 - install.py / install.j2 - Jinja 2 templating to create Apache virtualhost config.
 - QWeb.cpp
 - QStoredVariant
+-->
+
+## History of QStoredHash
+
+- Created 2012 for QT4 as ORM mirroring CPAN StoredHash module (by same author) and basically test
+  "how hard would it be to implement same in a systems / low level language (C++)". QT was chosen because
+  it had (still has) the nice high level QSqlDatabase supporting multiple backends (MySQL, SQLite,
+  PostgreSQL, ...).
+- Ported to QT5 2018 (with ease)
+- Ported to QT6 2026 (with ease again, gave up the libqjson in favor of the QT built-in JSON parser classes)
 
 ## Distro Transition 18.04 => 24.04
 
-- libqjson-dev / libqjson0 "JSON data to QVariant objects" lib is not mor packaged into Debian / Ubuntu
-  - By  Flavio Castelli (w. 28 Contributors), still exists on GitHub
+- libqjson-dev / libqjson0 "JSON data to QVariant objects" lib is no more packaged into Debian / Ubuntu
+  - By  Flavio Castelli (w. 28 Contributors), still exists on GitHub (but archived)
   - Historical source: http://qjson.sourceforge.net/
   - Modern source: https://github.com/flavio/qjson - archived by the owner on Nov 17, 2025. It is now read-only.
 
@@ -61,14 +83,14 @@ sudo apt install sqlite3
   - main app entrypoint file: https://doc.qt.io/qt-6/qthttpserver-colorpalette-main-cpp.html
   - Hello world example: https://doc.qt.io/qt-6/qthttpserver-simple-example.html
 
-## Testing
+## Testing the QStoredVariant via CRUD HTTPServer
 
 Testing with small python based test suite:
 ```
-# Initialize SQLite3 DB and table users.
+# Initialize SQLite3 DB (in /tmp, locals filesystem) and table users.
 make table
-# Run server (with cmake built inary, from original build-time path)
+# Run CRUD HTTP server (with cmake built binary, from original build-time path)
 export QCGI_CONFIG_FILE=./conn.testusers.json && ./build/httpserver &
-# Run tests
+# Run (Python) over-the-http tests
 tests/testusers_mods.py
 ```
