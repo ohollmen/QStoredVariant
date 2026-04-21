@@ -70,6 +70,8 @@ newweb:
 	g++ $(QTINC) $(CFLAGS) -I. -c crudhdlrs.cpp
 	g++ $(QTINC) $(CFLAGS) -I. -c httpserver_test.cpp
 	g++ $(LDFLAGS) -o httpserver httpserver_test.o crudhdlrs.o qstoredvariant.o $(QTLIBS)
+cmake:
+	rm -rf ./build/* && mkdir -p build && cd build && cmake .. && make && cd ..
 find:
 	#find /usr/include -name "QtCore*" | xargs ls -al
 	find /usr/lib -name "libQ*"
@@ -77,7 +79,7 @@ docs:
 	doxygen .doxygen.conf
 clean:
 	rm -f *.o *.a qcgi httpserver
-	rm -rf ./build/*
+	rm -rf ./build/
 table:
 	cat sql/testusers.schema.sql | sqlite3 $(SQ3_PATH)/testusers.sqlite3
 	ls -al sql/
