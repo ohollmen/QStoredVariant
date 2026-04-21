@@ -34,21 +34,17 @@ QMap<QString, QStoredVariant> QStoredVariant::persisters;
  * @param vals - Query parameter values (passed as strings). NOT NEEDED ?
  */
 bool QStoredVariant::query_exec_vals(QSqlQuery &query, const QStringList &vals) {
-  if (this->debug) {
-    printf("<pre>QUERY (from query) %s\n</pre>\n", query.lastQuery().toUtf8().constData());
-  }
+  if (this->debug) { printf("query_exec_vals(q,vals): %s\n", query.lastQuery().toUtf8().constData()); }
   // Should bind here or is already bound outside ?
   for (int i = 0;i < vals.size();i++) { query.bindValue(i, vals[i]); }
-  printf("Done binding, review bindings...\n");
+  printf("Done binding, review bindings (vals: %lld, bound: %lld)...\n", vals.size(), query.boundValues().count());
   for (int i = 0;i < vals.size();i++) {
     QVariant vn = query.boundValue(i);
     printf("Param[%d] = %s\n", i, vn.toString().toUtf8().constData() );
   }
   //puts("<pre>" + query.lastQuery().toAscii().constData() + "</pre>\n");
   bool ok = query.exec();
-  if (!ok) {
-    fprintf(stderr, "Failed to execute query: %s\n", query.lastError().text().toUtf8().constData());
-  }
+  if (!ok) { fprintf(stderr, "query_exec_vals: Failed to .exec() query: %s\n", query.lastError().text().toUtf8().constData()); }
   return ok;
 }
 /** Insert an entry with attributes and values in a QMap into QSql DB.
@@ -68,14 +64,16 @@ bool QStoredVariant::insert(const QMap<QString,QString> &map) {
   query.prepare(qins);
   // for (int i = 0;i < vals.size();i++) { query.bindValue(i, vals[i]); }
   
-  const bool ok = this->query_exec_vals(query, vals); // qins
+  const bool ok = this->query_exec_vals(query, vals);
   
   // On Insert (or update too as IDs could have changed ?)
-  //QVariant retids; // Multiple ?
-  //if (this->autoid) {retids = query->lastInsertId(); printf("Got autoid: %d\n", retids); }
-  //else {}
-  //return(retids);
-  return ok;
+  // See if QSqlDriver::hasFeature() for QSqlDriver::LastInsertId (7) is needed ?
+  // bool flastid = db.driver()->hasFeature(QSqlDriver::LastInsertId);   // QSqlDriver::Transactions
+  QVariant retid; // Multiple (QStringList/QVariantList retids) ?
+  if (this->autoid) { retid = query.lastInsertId(); printf("Got autoid: %d\n", retid.toInt()); }
+  else { retid = static_cast<int>(ok); }
+  return(retid.toInt()); // return int ! static_cast<int>(myBool);
+  //return ok;
 }
 
 /** Update an entry with attributes and values in a QMap into QSql DB.
@@ -92,10 +90,10 @@ bool QStoredVariant::update(const QMap<QString,QString> &map, const QList<QStrin
   if (keys.size() != vals.size()) {printf("sizes keys vs. vals not matching");return false;}
   if (!ids.size()) { printf("No id values for update()"); return false; }
   int i=0; // Must remain outside loop
-  for (i=0;i < keys.size();i++) {setkv.append(keys[i] + " = ?");}
-  QString qupd = "UPDATE " + this->table + " SET " + setkv.join(",") + " WHERE " + this->whereid() + ";";
+  for (i=0;i < keys.size();i++) { setkv.append(keys[i] + " = ?"); }
+  QString qupd = "UPDATE " + this->table + " SET " + setkv.join(",") + " WHERE " + this->whereid(); // + ";";
   QSqlQuery query(this->dbh);
-  for (int j=0;j < ids.size();j++) {vals.append(ids[j]);}
+  for (int j=0;j < ids.size();j++) { vals.append(ids[j]); }
   query.prepare(qupd);
   // Reset i for bound vals. Add all: vals +ids
   //for (i = 0;i < vals.size();i++) { query.bindValue(i, vals[i]); }
