@@ -67,8 +67,8 @@ Testing with small python based test suite:
 ```
 # Initialize SQLite3 DB and table users.
 make table
-# Run server
-export QCGI_CONFIG_FILE=./conn.testusers.json && ./httpserver &
+# Run server (with cmake built inary, from original build-time path)
+export QCGI_CONFIG_FILE=./conn.testusers.json && ./build/httpserver &
 # Run tests
 tests/testusers_mods.py
 ```
