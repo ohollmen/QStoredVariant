@@ -48,6 +48,27 @@ sudo apt install clang-format
 sudo apt install sqlite3
 ```
 
+## Building the QStoredVariand and REST/CRUD httpserver
+
+Execute the cmake based build by calling the cmake target of (legacy) Makefile `make qmake` or
+issue the raw command behind the qmake target (idiomatic sequence of building about any cmake SW project):
+
+```
+rm -rf ./build/* && mkdir -p build && cd build && cmake .. && make && cd ..
+```
+
+## Testing the QStoredVariant via CRUD HTTPServer
+
+Testing with small python based test suite:
+```
+# Initialize SQLite3 DB (in /tmp, locals filesystem) and table users.
+make table
+# Run CRUD HTTP server (with cmake built binary, from original build-time path)
+export QCGI_CONFIG_FILE=./conn.testusers.json && ./build/httpserver &
+# Run (Python) over-the-http tests
+tests/testusers_mods.py
+```
+
 <!--
 # Codebase Design / Structure
 
@@ -69,12 +90,13 @@ sudo apt install sqlite3
 - Ported to QT5 2018 (with ease)
 - Ported to QT6 2026 (with ease again, gave up the libqjson in favor of the QT built-in JSON parser classes)
 
-## Distro Transition 18.04 => 24.04
+## Distro Transition Ubuntu 18.04 => 24.04 (QT5 => QT6)
 
 - libqjson-dev / libqjson0 "JSON data to QVariant objects" lib is no more packaged into Debian / Ubuntu
   - By  Flavio Castelli (w. 28 Contributors), still exists on GitHub (but archived)
   - Historical source: http://qjson.sourceforge.net/
   - Modern source: https://github.com/flavio/qjson - archived by the owner on Nov 17, 2025. It is now read-only.
+- Discontinued libqjson support in favor of QT-native QJsonDocument
 
 ## Qt Info refs
 
@@ -83,14 +105,3 @@ sudo apt install sqlite3
   - main app entrypoint file: https://doc.qt.io/qt-6/qthttpserver-colorpalette-main-cpp.html
   - Hello world example: https://doc.qt.io/qt-6/qthttpserver-simple-example.html
 
-## Testing the QStoredVariant via CRUD HTTPServer
-
-Testing with small python based test suite:
-```
-# Initialize SQLite3 DB (in /tmp, locals filesystem) and table users.
-make table
-# Run CRUD HTTP server (with cmake built binary, from original build-time path)
-export QCGI_CONFIG_FILE=./conn.testusers.json && ./build/httpserver &
-# Run (Python) over-the-http tests
-tests/testusers_mods.py
-```
