@@ -32,6 +32,8 @@ popd
 sudo apt install cmake build-essential
 # Code formatting
 sudo apt install clang-format
+# Test DB population / mods.
+sudo apt install sqlite3
 ```
 
 
