@@ -77,6 +77,8 @@ find:
 	find /usr/lib -name "libQ*"
 docs:
 	doxygen .doxygen.conf
+docsview:
+	cd doxy_docs/html/ && python3 -m http.server && cd ../..
 clean:
 	rm -f *.o *.a qcgi httpserver
 	rm -rf ./build/
