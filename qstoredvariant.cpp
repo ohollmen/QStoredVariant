@@ -272,7 +272,9 @@ QVariantList QStoredVariant::loadset2(QString * filter) {
   QSqlQuery query(this->dbh);
   bool ok = query.exec(qstr);
   QVariantList rows;
-  // rows.reserve(expectedRowCount); // If row count was known (to avoid realloc)
+  // if (query.driver()->hasFeature(QSqlDriver::QuerySize)) {
+  // int rowcnt = query.size(); // For DB:s that support it (ORA, MySQL). Others -1 
+  // if (rowcnt > -1) { rows.reserve(rowcnt); } // If row count was known (to avoid realloc)
   const QSqlRecord rec = query.record(); // get column names once, outside loop
   const int cols = rec.count();
   while (query.next()) {
@@ -284,7 +286,7 @@ QVariantList QStoredVariant::loadset2(QString * filter) {
   }
   return rows; // NRVO - compiler eliminates the return copy
 }
-/** Direct to JSON ! Then: QJsonDocument doc(rows);QByteArray json = doc.toJson(format);
+/** Direct to JSON ! Then: QJsonDocument doc(rows);QByteArray json = doc.toJson(doc); // was format !?
 QJsonArray queryToJsonArray(QSqlQuery &query) {
     QJsonArray rows;
     const QSqlRecord rec = query.record();
@@ -314,11 +316,11 @@ QSqlQueryModel * QStoredVariant::load(QString idstr) {
  * @param db QSqlDatabase *
  * @param id Identifier or the entry (QString works even for numeric primary keys)
  * Example of use:
- * @code
+ * ```
  * QStoredVariant shp(...);
  * QString ids("239");
  * QSqlQueryModel ent = shp.load(ids);
- * @endcode
+ * ```
  */
 QSqlQueryModel * QStoredVariant::load(QStringList idvals) { //  QString id
   // Query with prerpared statement MUST Be processed before setting to QSqlQueryModel !
