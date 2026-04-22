@@ -41,11 +41,10 @@ popd
 
 ## Development dependencies
 ```
+# Build tools
 sudo apt install cmake build-essential
-# Code formatting
-sudo apt install clang-format
-# Test DB population / mods.
-sudo apt install sqlite3
+# Code formatting, DB population / mods, Document generation
+sudo apt install clang-format sqlite3 doxygen libcriterion-dev
 ```
 
 ## Building the QStoredVariand and REST/CRUD httpserver
